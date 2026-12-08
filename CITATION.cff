@@ -23,7 +23,7 @@ authors:
     affiliation: "Korea University, Department of Computer Science and Software Engineering"
     email: "tmskim@korea.ac.kr"
 year: 2026
-version: "1.0.0"
+version: "2.0.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/illiard1209/PRISM-2026-Dataset"
 url: "https://github.com/illiard1209/PRISM-2026-Dataset/releases/latest"

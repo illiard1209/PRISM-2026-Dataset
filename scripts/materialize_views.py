@@ -10,7 +10,7 @@ symlinks (Windows, some network shares) or for tools that require real files.
 
   hardlink : no extra space on the same filesystem; behaves exactly like real files
              (recommended)
-  copy     : fully independent copies; costs about 16.7 GB extra per view
+  copy     : fully independent copies; costs about 258 GiB extra per view (full release)
   symlink  : recreate the default distribution form
 """
 import argparse, os, shutil, sys
@@ -18,7 +18,9 @@ import argparse, os, shutil, sys
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", help="the PRISM_2026.07.10-12 directory")
+    ap.add_argument("root", help="the PRISM_2026 directory")
+    ap.add_argument("--skip-missing", action="store_true",
+                    help="skip entries whose session file was not downloaded (partial download)")
     ap.add_argument("--mode", choices=["hardlink", "copy", "symlink"],
                     default="hardlink")
     ap.add_argument("--view", choices=["byproduct", "byproduct_process", "both"],
@@ -40,6 +42,8 @@ def main():
                 dst = os.path.join(a.root, view_rel)
                 src = os.path.join(a.root, sess_rel)
                 if not os.path.exists(src):
+                    if a.skip_missing:
+                        continue
                     sys.exit(f"source session file missing: {src}\n"
                              f"Extract the sessions archives first.")
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
